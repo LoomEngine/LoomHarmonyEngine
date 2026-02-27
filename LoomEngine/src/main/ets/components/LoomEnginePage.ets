@@ -78,7 +78,7 @@ export struct LoomEnginePage {
       if (this.isBundleReady && this.loomEngineHost) {
 
         Stack() {
-          if (this.loomEngine.getRNCoreContext()!.isDebugModeEnabled) {
+          if (this.loomEngine.getRNCoreContext()?.isDebugModeEnabled) {
             RNPauseInDebuggerDialog({ ctx: this.loomEngineHost.getRNComponentContext() })
           }
           if (this.loomEngineHost instanceof DevLoomEngineHost) {

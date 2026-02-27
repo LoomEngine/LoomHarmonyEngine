@@ -54,66 +54,39 @@ export class DynamicLoomEngineHostManager {
         return cacheHost
       }
     }
-    if (this.hostPool.length <= 0) {
-      let newHost = new DynamicLoomEngineHost(loomEngine)
-      await newHost.prepareHost()
-      newHost.setState(LoomEngineHostState.READY)
-      newHost.upperReferenceCount()
-      if (!this.dirtyCache.hasKey(cacheKey)) {
-        this.dirtyCache.set(cacheKey, newHost)
-      }
-      if (this.logEnable) {
-        hilog.debug(0x0000, DynamicLoomEngineHostManager.TAG, 'pullReadyHost %s', `pull without pool: ${util.getHash(newHost)}`)
-      }
-    }
-    let available: List<RecyclerLoomEngineHost> = new List()
-    this.hostPool.forEach((value) => {
-      if (value && value.getState() == LoomEngineHostState.READY) {
-        available.add(value)
-      }
-    })
-    if (available.length <= 0) {
-      let newHost = new DynamicLoomEngineHost(loomEngine)
-      await newHost.prepareHost()
-      newHost.setState(LoomEngineHostState.READY)
-      newHost.upperReferenceCount()
-      if (!this.dirtyCache.hasKey(cacheKey)) {
-        this.dirtyCache.set(cacheKey, newHost)
-      }
-      if (this.logEnable) {
 
-        hilog.debug(0x0000, DynamicLoomEngineHostManager.TAG, 'pullReadyHost %s', `pull without pool, poll no ready 1: ${util.getHash(newHost)}`)
+    let hostToUse: RecyclerLoomEngineHost | undefined = undefined;
+    if (!this.hostPool.isEmpty()) {
+      try {
+        hostToUse = this.hostPool.removeByIndex(0);
+        if (this.logEnable && hostToUse) {
+          hilog.debug(0x0000, DynamicLoomEngineHostManager.TAG, 'pullReadyHost %s', `pull from warm pool: ${util.getHash(hostToUse)}`)
+        }
+      } catch (e) {
       }
     }
-    let usefully: RecyclerLoomEngineHost | null | undefined = undefined
-    try {
-      let temp = available.getFirst()
-      this.hostPool.remove(temp)
-      this.prepareNext(loomEngine)
-      usefully = temp
-    } catch (e) {}
-    if (!usefully) {
-      let newHost = new DynamicLoomEngineHost(loomEngine)
-      await newHost.prepareHost()
-      newHost.setState(LoomEngineHostState.READY)
-      newHost.upperReferenceCount()
-      if (!this.dirtyCache.hasKey(cacheKey)) {
-        this.dirtyCache.set(cacheKey, newHost)
-      }
+
+    if (!hostToUse) {
       if (this.logEnable) {
-        hilog.debug(0x0000, DynamicLoomEngineHostManager.TAG, 'pullReadyHost %s', `pull without pool, poll no ready 2: ${util.getHash(usefully)}`)
+        hilog.debug(0x0000, DynamicLoomEngineHostManager.TAG, 'pullReadyHost %s', 'pool empty, creating new host synchronously');
       }
-      return newHost
+      hostToUse = new DynamicLoomEngineHost(loomEngine);
+      await hostToUse.prepareHost();
     }
-    usefully.setState(LoomEngineHostState.DIRTY)
-    usefully.upperReferenceCount()
+
+    hostToUse.setState(LoomEngineHostState.DIRTY);
+    hostToUse.upperReferenceCount();
     if (!this.dirtyCache.hasKey(cacheKey)) {
-      this.dirtyCache.set(cacheKey, usefully)
+      this.dirtyCache.set(cacheKey, hostToUse);
     }
+
+    this.prepareNext(loomEngine);
+
     if (this.logEnable) {
-      hilog.debug(0x0000, DynamicLoomEngineHostManager.TAG, 'pullReadyHost %s', `pull success: ${util.getHash(usefully)}`)
+      hilog.debug(0x0000, DynamicLoomEngineHostManager.TAG, 'pullReadyHost %s', `pull success: ${util.getHash(hostToUse)}`)
     }
-    return usefully
+
+    return hostToUse;
   }
 
   /**

@@ -43,7 +43,7 @@ export class LoomEngine {
         AppStorage.setOrCreate('fontSizeScale', fontSizeScale);
       },
       onMemoryLevel(level) {
-        console.log('onMemoryLevel level: ${level}');
+        console.log(`onMemoryLevel level: ${level}`);
       }
     };
     try {
