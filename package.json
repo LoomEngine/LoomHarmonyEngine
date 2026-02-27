@@ -1,0 +1,54 @@
+{
+  "name": "loomEngine",
+  "version": "1.0.0",
+  "description": "",
+  "repository": {
+    "type": "git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "patch-package",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-native": "0.77.1",
+    "@react-native-oh/react-native-harmony": "0.77.50",
+    "@react-native-ohos/react-native-cardview": "^2.1.0-rc.1",
+    "@react-native-ohos/react-native-gesture-handler": "^2.23.2-rc.1",
+    "@react-native-ohos/react-native-mmkv": "^3.3.1-rc.1",
+    "@react-native-ohos/react-native-pager-view": "^6.7.2-rc.1",
+    "@react-native-ohos/react-native-reanimated": "^3.18.1-rc.1",
+    "@react-native-ohos/react-native-safe-area-context": "^5.1.1-rc.1",
+    "@react-native-ohos/react-native-screens": "4.8.1-rc.7",
+    "@react-native-ohos/react-native-sound": "^0.12.0-rc.1",
+    "@react-native-ohos/react-native-svg": "^15.12.1-rc.1",
+    "@react-native-ohos/react-native-video": "^6.14.0-rc.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "15.0.1",
+    "@react-native-oh/react-native-harmony-cli": "0.77.22",
+    "@react-native-community/cli-platform-android": "15.0.1",
+    "@react-native-community/cli-platform-ios": "15.0.1",
+    "@react-native/babel-preset": "0.77.0",
+    "@react-native/eslint-config": "0.77.0",
+    "@react-native/metro-config": "0.77.0",
+    "@react-native/typescript-config": "0.77.0",
+    "@types/jest": "^29.5.13",
+    "@types/react": "^18.2.6",
+    "@types/react-test-renderer": "^18.0.0",
+    "eslint": "^8.19.0",
+    "jest": "^29.6.3",
+    "patch-package": "^8.0.0",
+    "postinstall-postinstall": "^2.1.0",
+    "prettier": "2.8.8",
+    "react-test-renderer": "18.3.1",
+    "typescript": "5.0.4"
+  }
+}
